@@ -1,0 +1,21 @@
+name: "Test sync"
+
+on:
+  pull_request:
+    branches:
+      - main
+    types: [opened, reopened]
+
+permissions: {} # Deny all by default; each job declares its own minimum permissions
+
+jobs:
+  notify:
+    name: "Check"
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh repo sync NHS-Online-Trust/test-sync --branch main
